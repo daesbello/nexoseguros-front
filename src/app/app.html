@@ -1,0 +1,38 @@
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="cabecera__in">
+    <a class="marca" routerLink="/" (click)="menuAbierto.set(false)">
+      <span class="marca__logo" aria-hidden="true">N</span>
+      <span>NexoSeguros <span class="marca__sub">| Portal de Cotización</span></span>
+    </a>
+    <button type="button" class="menu-btn" (click)="menuAbierto.set(!menuAbierto())"
+            [attr.aria-expanded]="menuAbierto()" aria-controls="nav-principal">
+      <span aria-hidden="true">☰</span> Menú
+    </button>
+    <nav id="nav-principal" class="nav" [class.is-abierto]="menuAbierto()" aria-label="Principal">
+      <a routerLink="/" routerLinkActive="is-activo" [routerLinkActiveOptions]="{ exact: true }" (click)="menuAbierto.set(false)">Productos</a>
+      <a routerLink="/mis-solicitudes" routerLinkActive="is-activo" (click)="menuAbierto.set(false)">Mis solicitudes</a>
+      <a routerLink="/ayuda" routerLinkActive="is-activo" (click)="menuAbierto.set(false)">Ayuda</a>
+      @if (sesion.tieneRol('asesor', 'admin')) {
+        <a routerLink="/asesor" routerLinkActive="is-activo" (click)="menuAbierto.set(false)">Bandeja</a>
+      }
+      @if (sesion.tieneRol('admin')) {
+        <a routerLink="/admin" routerLinkActive="is-activo" (click)="menuAbierto.set(false)">Administración</a>
+      }
+      @if (sesion.autenticado()) {
+        <span class="nav__usuario">{{ sesion.nombre() }}</span>
+        <button type="button" class="btn btn--claro" (click)="salir()">Salir</button>
+      } @else {
+        <a class="btn btn--claro" routerLink="/ingresar" (click)="menuAbierto.set(false)">Ingresar</a>
+      }
+    </nav>
+  </div>
+</header>
+
+<main id="contenido" class="contenedor" tabindex="-1">
+  <router-outlet />
+</main>
+
+<footer class="pie">
+  <p>NexoSeguros Agencia de Seguros S. A. S. — empresa ficticia. Prototipo académico de Arquitectura Front-End (patrón MVVM con Angular Signals).</p>
+</footer>
